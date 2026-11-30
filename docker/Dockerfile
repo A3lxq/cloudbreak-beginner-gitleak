@@ -12,11 +12,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN mkdir -p /opt/web /opt/templates
 
-COPY web/ /opt/web/
-COPY templates/ /opt/templates/
-COPY nginx-default.conf /etc/nginx/sites-available/default
-COPY generate_flags.py /opt/generate_flags.py
-COPY entrypoint.sh /opt/entrypoint.sh
+COPY docker/web/ /opt/web/
+COPY docker/templates/ /opt/templates/
+COPY docker/nginx-default.conf /etc/nginx/sites-available/default
+COPY docker/generate_flags.py /opt/generate_flags.py
+COPY docker/entrypoint.sh /opt/entrypoint.sh
 RUN chmod +x /opt/entrypoint.sh
 
 EXPOSE 22 80
