@@ -12,7 +12,7 @@ echo "[*] Initializing Nimbus Freight web deployment..."
 
 # --- Flag substitution, before anything gets committed to git ----------
 mkdir -p /tmp/site/admin-x7f3
-cp /opt/web/index.html /opt/web/status.html /opt/web/robots.txt /tmp/site/
+cp /opt/web/index.html /opt/web/status.html /opt/web/robots.txt /opt/web/style.css /tmp/site/
 cp /opt/templates/panel.html /tmp/site/admin-x7f3/panel.html
 cp /opt/templates/secrets.yml /tmp/site/secrets.yml.staged
 
@@ -35,7 +35,7 @@ rm -rf /var/www/html
 mkdir -p /var/www/html
 cd /var/www/html
 git init -q -b main
-cp /tmp/site/index.html /tmp/site/status.html /tmp/site/robots.txt .
+cp /tmp/site/index.html /tmp/site/status.html /tmp/site/robots.txt /tmp/site/style.css .
 mkdir -p admin-x7f3
 cp /tmp/site/admin-x7f3/panel.html admin-x7f3/panel.html
 cp /tmp/site/secrets.yml.staged secrets.yml

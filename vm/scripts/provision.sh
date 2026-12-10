@@ -27,7 +27,7 @@ RELEASE_SECRET=$(cat ../organizer/release-secret.txt)
 echo "== Copying seed content and remote-provision.sh =="
 ssh "${SSH_OPTS[@]}" "$HOST" 'mkdir -p /tmp/seed/web /tmp/seed/templates'
 scp -i "$KEY" -P "$PORT" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/dev/null \
-  ../docker/web/index.html ../docker/web/status.html ../docker/web/robots.txt "$HOST:/tmp/seed/web/"
+  ../docker/web/index.html ../docker/web/status.html ../docker/web/robots.txt ../docker/web/style.css "$HOST:/tmp/seed/web/"
 scp -i "$KEY" -P "$PORT" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/dev/null \
   ../docker/templates/panel.html ../docker/templates/secrets.yml "$HOST:/tmp/seed/templates/"
 scp -i "$KEY" -P "$PORT" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/dev/null \

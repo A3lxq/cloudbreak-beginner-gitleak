@@ -27,7 +27,7 @@ sudo cp /tmp/nginx-default.conf /etc/nginx/sites-available/default
 echo "== Flag substitution, before anything gets committed to git =="
 rm -rf /tmp/site
 mkdir -p /tmp/site/admin-x7f3
-cp /tmp/seed/web/index.html /tmp/seed/web/status.html /tmp/seed/web/robots.txt /tmp/site/
+cp /tmp/seed/web/index.html /tmp/seed/web/status.html /tmp/seed/web/robots.txt /tmp/seed/web/style.css /tmp/site/
 cp /tmp/seed/templates/panel.html /tmp/site/admin-x7f3/panel.html
 cp /tmp/seed/templates/secrets.yml /tmp/site/secrets.yml.staged
 
@@ -49,7 +49,7 @@ sudo mkdir -p /var/www/html
 sudo chown "$(whoami):$(whoami)" /var/www/html
 cd /var/www/html
 git init -q -b main
-cp /tmp/site/index.html /tmp/site/status.html /tmp/site/robots.txt .
+cp /tmp/site/index.html /tmp/site/status.html /tmp/site/robots.txt /tmp/site/style.css .
 mkdir -p admin-x7f3
 cp /tmp/site/admin-x7f3/panel.html admin-x7f3/panel.html
 cp /tmp/site/secrets.yml.staged secrets.yml
