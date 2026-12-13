@@ -16,6 +16,10 @@ directory" bug class. That secret reveals a hidden-but-live admin
 panel, SSH foothold via credential reuse, and a sudo/GTFOBins
 (`python3`) privilege escalation. 10 real flags, no decoys.
 
+> "Whoever wrote the deploy script trusted `.gitignore` to do a
+> security team's job. It hasn't." — Dana Okafor's note on Ticket 2;
+> see [`STORY.md`](STORY.md) for the full case file.
+
 ## Running it
 
 This box is built and provisioned per-team by
@@ -32,3 +36,7 @@ docker build -t ctf-boxes/cloudbreak-beginner-gitleak:latest .
 docker run -d -e CTF_SECRET=<any-string> -p 22:22 -p 80:80 \
     ctf-boxes/cloudbreak-beginner-gitleak:latest
 ```
+
+## More
+
+- [`STORY.md`](STORY.md) — the in-universe case file
